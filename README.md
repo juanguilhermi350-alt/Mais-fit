@@ -12,9 +12,7 @@ python3 -m http.server 8000
 
 Abra `http://localhost:8000`. Em produção, publique os arquivos em qualquer hospedagem estática com HTTPS. Para publicar neste repositório pelo GitHub Pages:
 
-1. No repositório, abra **Settings → Pages**.
-2. Em **Build and deployment**, selecione **GitHub Actions** como fonte.
-3. O workflow publica o app automaticamente a cada atualização da branch `main`. Abra `https://juanguilhermi350-alt.github.io/Mais-fit/` depois que a execução terminar.
+O primeiro deploy configura o GitHub Pages automaticamente. Depois, o workflow publica a cada atualização da branch `main`. Abra `https://juanguilhermi350-alt.github.io/Mais-fit/` quando a execução terminar.
 
 No Android, use **Instalar app** no navegador ou **Adicionar à tela inicial** no menu. No iPhone/iPad, abra no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
 
