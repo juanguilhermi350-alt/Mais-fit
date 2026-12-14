@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Mais Fit — Diário Nutricional",
+  "short_name": "Mais Fit",
+  "description": "Acompanhe refeições, metas nutricionais e jejum.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

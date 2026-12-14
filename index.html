@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0b0c">
+    <meta name="description" content="Acompanhe suas refeições, metas nutricionais e jejuns em um só lugar.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mais Fit">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Mais Fit — Diário nutricional</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Mais Fit, início">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <span>mais<span class="brand-accent">fit</span></span>
+        </a>
+        <button id="install-button" class="button button-outline install-button" type="button" hidden>Instalar app</button>
+      </header>
+
+      <nav class="tabs" aria-label="Seções do app">
+        <button class="tab is-active" type="button" data-view="diary" aria-current="page">Diário</button>
+        <button class="tab" type="button" data-view="fasting">Jejum</button>
+        <button class="tab" type="button" data-view="progress">Progresso</button>
+      </nav>
+
+      <main>
+        <section id="view-diary" class="view">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">SEU DIA, NO SEU RITMO</p>
+              <h1 id="date-heading">Hoje</h1>
+              <p id="date-subheading" class="muted"></p>
+            </div>
+            <button id="edit-goals" class="icon-button" type="button" aria-label="Editar metas diárias" title="Editar metas">⚙</button>
+          </header>
+
+          <div class="date-controls">
+            <button id="week-back" class="icon-button" type="button" aria-label="Semana anterior">‹</button>
+            <div id="week-picker" class="week-picker" aria-label="Escolher dia"></div>
+            <button id="week-forward" class="icon-button" type="button" aria-label="Próxima semana">›</button>
+          </div>
+          <button id="go-today" class="text-button" type="button">Voltar para hoje</button>
+
+          <section class="card summary-card" aria-labelledby="calorie-title">
+            <div class="summary-top">
+              <div>
+                <p id="calorie-title" class="eyebrow">CALORIAS CONSUMIDAS</p>
+                <p class="calorie-total"><strong id="calories-consumed">0</strong><span>/</span><span id="calories-goal">2.000</span><small>kcal</small></p>
+              </div>
+              <div class="remaining">
+                <span class="muted">Restam</span>
+                <strong id="calories-remaining">2.000 kcal</strong>
+              </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Progresso das calorias" aria-valuemin="0" aria-valuemax="2000" aria-valuenow="0">
+              <span id="calorie-progress" class="progress-fill"></span>
+            </div>
+            <div class="macro-grid">
+              <div class="macro">
+                <span>Proteínas</span><strong><span id="protein-consumed">0</span><small> / <span id="protein-goal">120</span> g</small></strong>
+                <div class="mini-track"><span id="protein-progress"></span></div>
+              </div>
+              <div class="macro">
+                <span>Carboidratos</span><strong><span id="carbs-consumed">0</span><small> / <span id="carbs-goal">220</span> g</small></strong>
+                <div class="mini-track"><span id="carbs-progress"></span></div>
+              </div>
+              <div class="macro">
+                <span>Gorduras</span><strong><span id="fat-consumed">0</span><small> / <span id="fat-goal">65</span> g</small></strong>
+                <div class="mini-track"><span id="fat-progress"></span></div>
+              </div>
+            </div>
+            <button id="finish-day" class="button button-secondary button-full" type="button">Salvar este dia no histórico</button>
+          </section>
+
+          <div class="list-heading">
+            <div><h2>Refeições</h2><p class="muted">O que você registrou neste dia</p></div>
+            <button id="add-meal" class="button button-primary" type="button"><span aria-hidden="true">＋</span> Adicionar</button>
+          </div>
+          <div id="meals-list" class="meal-list"></div>
+          <p class="privacy-note">Seus dados ficam salvos neste aparelho.</p>
+        </section>
+
+        <section id="view-fasting" class="view" hidden>
+          <header class="section-heading">
+            <div><p class="eyebrow">ACOMPANHE SUA JANELA</p><h1>Jejum</h1><p class="muted">Um cronômetro simples para o seu plano.</p></div>
+          </header>
+          <section class="card fasting-card">
+            <p class="eyebrow">PROTOCOLO</p>
+            <div class="protocol-picker" role="group" aria-label="Escolher protocolo de jejum">
+              <button type="button" data-protocol="14">14:10</button>
+              <button type="button" data-protocol="16" class="is-selected">16:8</button>
+              <button type="button" data-protocol="18">18:6</button>
+              <button type="button" data-protocol="20">20:4</button>
+            </div>
+            <div class="fasting-clock">
+              <div id="fasting-ring" class="fasting-ring"><div class="clock-face">
+                <span id="fasting-status" class="eyebrow">PRONTO PARA COMEÇAR</span>
+                <strong id="fasting-timer">00:00:00</strong>
+                <span id="fasting-percent" class="muted">Meta: 16 horas</span>
+              </div></div>
+            </div>
+            <div class="fasting-times">
+              <div><span class="muted">Início</span><strong id="fasting-start">--:--</strong></div>
+              <div><span class="muted">Meta estimada</span><strong id="fasting-end">--:--</strong></div>
+            </div>
+            <button id="toggle-fasting" class="button button-primary button-full" type="button">Iniciar jejum</button>
+          </section>
+          <p class="disclaimer">O jejum não é adequado para todas as pessoas. Converse com um profissional de saúde antes de mudar sua alimentação.</p>
+        </section>
+
+        <section id="view-progress" class="view" hidden>
+          <header class="section-heading">
+            <div><p class="eyebrow">CONSISTÊNCIA, NÃO PERFEIÇÃO</p><h1>Progresso</h1><p class="muted">Resumo dos últimos sete dias.</p></div>
+          </header>
+          <section class="stat-grid">
+            <article class="card stat-card"><span class="muted">Média de calorias</span><strong id="average-calories">0 kcal</strong><small>dias registrados</small></article>
+            <article class="card stat-card"><span class="muted">Média de proteínas</span><strong id="average-protein">0 g</strong><small id="protein-target-label">Meta: 120 g/dia</small></article>
+          </section>
+          <section class="card chart-card">
+            <div class="list-heading"><div><h2>Calorias por dia</h2><p class="muted">Comparadas à sua meta</p></div></div>
+            <div id="weekly-chart" class="weekly-chart" aria-label="Gráfico de calorias dos últimos sete dias"></div>
+          </section>
+          <section class="history-section">
+            <h2>Histórico salvo</h2>
+            <div id="history-list" class="history-list"></div>
+          </section>
+        </section>
+      </main>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+
+    <dialog id="meal-dialog" class="dialog">
+      <form id="meal-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">REGISTRO DO DIA</p><h2>Adicionar refeição</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+        <label>Nome da refeição<input name="name" required maxlength="60" placeholder="Ex.: Almoço" autocomplete="off"></label>
+        <label>Tipo<select name="category"><option>Café da manhã</option><option>Almoço</option><option>Jantar</option><option>Lanche</option><option>Outro</option></select></label>
+        <div class="form-grid">
+          <label>Calorias (kcal)<input name="calories" type="number" min="0" max="20000" step="1" required inputmode="numeric"></label>
+          <label>Proteínas (g)<input name="protein" type="number" min="0" max="1000" step="0.1" value="0" required inputmode="decimal"></label>
+          <label>Carboidratos (g)<input name="carbs" type="number" min="0" max="1000" step="0.1" value="0" required inputmode="decimal"></label>
+          <label>Gorduras (g)<input name="fat" type="number" min="0" max="1000" step="0.1" value="0" required inputmode="decimal"></label>
+        </div>
+        <div class="dialog-actions"><button class="button button-secondary" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Salvar refeição</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="goals-dialog" class="dialog">
+      <form id="goals-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">PERSONALIZE SEU PLANO</p><h2>Metas diárias</h2></div><button class="icon-button" type="button" data-close-dialog aria-label="Fechar">×</button></div>
+        <p class="muted">Defina os valores que você quer acompanhar.</p>
+        <div class="form-grid">
+          <label>Calorias (kcal)<input name="calories" type="number" min="1" max="20000" required></label>
+          <label>Proteínas (g)<input name="protein" type="number" min="0" max="1000" step="1" required></label>
+          <label>Carboidratos (g)<input name="carbs" type="number" min="0" max="1000" step="1" required></label>
+          <label>Gorduras (g)<input name="fat" type="number" min="0" max="1000" step="1" required></label>
+        </div>
+        <div class="dialog-actions"><button class="button button-secondary" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Salvar metas</button></div>
+      </form>
+    </dialog>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
